@@ -1,0 +1,464 @@
+<div id="ceo-trend-board">
+  <style>现在    #ceo-trend-board {
+      color: #17201b;
+      background: #f5f4ef;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 28px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    #ceo-trend-board * {
+      box-sizing: border-box;
+    }
+    .topline {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(280px, .9fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .panel, .tile, .table-panel {
+      background: #ffffff;
+      border: 1px solid #dedbd1;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(36, 45, 38, .08);
+    }
+    .hero {
+      padding: 24px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(245, 244, 239, .92), rgba(255, 255, 255, .84)),
+        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=70");
+      background-size: cover;
+      background-position: center 38%;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #526158;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.12;
+      margin: 0;
+      letter-spacing: 0;
+      max-width: 780px;
+    }
+    .hero-copy {
+      margin: 18px 0 0;
+      color: #39463e;
+      max-width: 800px;
+      font-size: 16px;
+    }
+    .decision {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .decision h2, .section-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    .verdict {
+      padding: 14px;
+      border-radius: 8px;
+      background: #e7f0e9;
+      border: 1px solid #c8dccd;
+    }
+    .verdict strong {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+    .verdict span {
+      color: #35443a;
+      font-size: 13px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      padding: 16px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .metric span {
+      display: block;
+      color: #59665e;
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .tile {
+      padding: 16px;
+      min-height: 228px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tile-header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tile h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.28;
+    }
+    .badge {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      color: #173820;
+      background: #dcebdd;
+      border: 1px solid #bfd5c1;
+    }
+    .badge.warn {
+      color: #5b420f;
+      background: #f4e7c4;
+      border-color: #dfca91;
+    }
+    .badge.observe {
+      color: #4a4d54;
+      background: #ececea;
+      border-color: #d7d6cf;
+    }
+    .fit {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fit span {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #d7d6cf;
+      color: #34413a;
+      background: #faf9f6;
+    }
+    .tile p {
+      margin: 0;
+      color: #4a564f;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .evidence {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .evidence div {
+      background: #f7f7f3;
+      border: 1px solid #e4e1d8;
+      border-radius: 6px;
+      padding: 8px;
+      min-height: 56px;
+    }
+    .evidence strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .evidence span {
+      font-size: 12px;
+      color: #667269;
+    }
+    .table-panel {
+      padding: 18px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid #e5e2d9;
+      vertical-align: top;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    th {
+      color: #4d5a52;
+      font-weight: 500;
+      background: #f7f6f1;
+    }
+    .priority-p1 {
+      color: #174c27;
+      font-weight: 500;
+    }
+    .priority-p2 {
+      color: #70530f;
+      font-weight: 500;
+    }
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .list {
+      padding: 18px;
+    }
+    .list ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+    .list li {
+      margin: 8px 0;
+      color: #415048;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .source-note {
+      font-size: 12px;
+      color: #68756d;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px) {
+      #ceo-trend-board {
+        padding: 18px;
+      }
+      .topline, .bottom {
+        grid-template-columns: 1fr;
+      }
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 28px;
+      }
+    }
+    @media (max-width: 560px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+      .evidence {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+
+  <section class="topline">
+    <div class="panel hero">
+      <div>
+        <p class="eyebrow">CEO Brief · 2026-07-23 · 捷展趋势转开发</p>
+        <h1>先押运动科技短裤和高温速干T，再用城市轻机能扩展 INF 与太乐星共用底版。</h1>
+        <p class="hero-copy">本轮不是图片收集，而是用真实商品页、售罄/评论/Best Seller 信号和店铺经营数据，筛出可打样、可销售、可由捷展面料能力承接的开发方向。</p>
+      </div>
+    </div>
+    <aside class="panel decision">
+      <h2>CEO 决策建议</h2>
+      <div class="verdict">
+        <strong>3 个方向进入打样</strong>
+        <span>5寸内衬跑步短裤、高温热区管理速干T、城市山系轻机能短裤</span>
+      </div>
+      <div class="verdict">
+        <strong>2 个方向继续补证</strong>
+        <span>运动老钱Polo、国内街头轻机能短裤</span>
+      </div>
+    </aside>
+  </section>
+
+  <section class="metrics">
+    <div class="panel metric"><strong>14</strong><span>本轮补充证据条目</span></div>
+    <div class="panel metric"><strong>11</strong><span>A/B 级商品或零售证据</span></div>
+    <div class="panel metric"><strong>3</strong><span>建议立即或本周打样方向</span></div>
+    <div class="panel metric"><strong>5</strong><span>下一轮重点国内店铺/品牌</span></div>
+  </section>
+
+  <section class="grid">
+    <article class="tile">
+      <div class="tile-header">
+        <h3>5寸内衬跑步短裤</h3>
+        <span class="badge">P1 立即打样</span>
+      </div>
+      <div class="fit"><span>太乐星</span><span>爆款</span><span>可升级现有短裤SKU</span></div>
+      <p>短裤长度、内衬、后腰手机袋、反光小标已经在专业跑步和大众运动市场同时成立。捷展可用轻量锦纶氨纶、COOLMAX内衬和CORDURA感面料转化。</p>
+      <div class="evidence">
+        <div><strong>On</strong><span>$80；官网 Bestseller</span></div>
+        <div><strong>Satisfy</strong><span>220 EUR；Footshop 售罄</span></div>
+        <div><strong>REI</strong><span>On 2合1黑色售罄</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <div class="tile-header">
+        <h3>高温热区管理速干T</h3>
+        <span class="badge">P1 立即打样</span>
+      </div>
+      <div class="fit"><span>太乐星</span><span>爆款/引流款</span><span>COOLMAX 可承接</span></div>
+      <p>核心不是“速干T”，而是高温天气下的分区透气、防晒和低摩擦。可把现有基础速干T升级成更有销售话术的功能款。</p>
+      <div class="evidence">
+        <div><strong>SOAR</strong><span>Hot Weather T；UPF30</span></div>
+        <div><strong>On</strong><span>Performance-T；90g轻量</span></div>
+        <div><strong>Goldwin</strong><span>WF-Dry；$100</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <div class="tile-header">
+        <h3>城市山系轻机能短裤</h3>
+        <span class="badge">P1.5 本周打样</span>
+      </div>
+      <div class="fit"><span>INF + 太乐星</span><span>形象款/利润款</span><span>共用底版</span></div>
+      <p>干净外观、隐藏功能、低饱和户外色是高端户外生活化的共同语言。适合做一条两线共用的轻机能短裤底版。</p>
+      <div class="evidence">
+        <div><strong>Arc'teryx</strong><span>Argand Short；$250</span></div>
+        <div><strong>Goldwin</strong><span>Gany Light；$190</span></div>
+        <div><strong>UPPERVOID</strong><span>$80-130 证据池</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <div class="tile-header">
+        <h3>运动老钱Polo</h3>
+        <span class="badge warn">P2 补证后打样</span>
+      </div>
+      <div class="fit"><span>INF</span><span>形象款</span><span>Polo线升级</span></div>
+      <p>Wilson Essex Polo 的 Coolmax 开放针织和售罄信号说明方向有价值，但同类强证据数量不足。先补 Tracksmith、Kith、ALD、MR PORTER 同类商品页。</p>
+      <div class="evidence">
+        <div><strong>Wilson</strong><span>Essex Polo；官网售罄</span></div>
+        <div><strong>MR PORTER</strong><span>买手渠道佐证</span></div>
+        <div><strong>捷展</strong><span>COOLMAX珠地/Sorona</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <div class="tile-header">
+        <h3>街头夏季轻机能短裤</h3>
+        <span class="badge warn">P2 低成本样</span>
+      </div>
+      <div class="fit"><span>INF</span><span>引流款</span><span>快干生活化</span></div>
+      <p>Carhartt WIP 和 Kith 证明街头品牌正在把快干尼龙、防泼水、泳裤结构生活化。国内店铺热度不错，但商品级抓取不足。</p>
+      <div class="evidence">
+        <div><strong>Carhartt WIP</strong><span>Chase Swim；$88</span></div>
+        <div><strong>Kith</strong><span>Summer 2026 尼龙短裤</span></div>
+        <div><strong>NBCT/NEWS</strong><span>店铺热度待复核</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <div class="tile-header">
+        <h3>国内平台证据缺口</h3>
+        <span class="badge observe">只观察</span>
+      </div>
+      <div class="fit"><span>天猫/淘宝</span><span>小红书/抖音</span><span>商品图待补</span></div>
+      <p>NEWS RESEARCH、NBCT、RELO、LAMFO 的店铺数据强，但现在还不能当开发证据。下一轮必须补商品页、商品图、价格、销量/评价和面料工艺。</p>
+      <div class="evidence">
+        <div><strong>NEWS RESEARCH</strong><span>评分4.8；6000+ 88VIP</span></div>
+        <div><strong>NBCT</strong><span>16.2万粉丝</span></div>
+        <div><strong>RELO</strong><span>2万+ 88VIP</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="table-panel">
+    <h2 class="section-title">打样优先级与资源投向</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>优先级</th>
+          <th>方向</th>
+          <th>适合品牌线</th>
+          <th>产品角色</th>
+          <th>首批打样动作</th>
+          <th>CEO 关注点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="priority-p1">P1</td>
+          <td>5寸内衬跑步短裤</td>
+          <td>太乐星，INF 可延展</td>
+          <td>爆款</td>
+          <td>黑色 5寸内衬版 + 无内衬版；测试手机袋晃动和内衬摩擦</td>
+          <td>能否快速形成夏季跑步短裤主推款</td>
+        </tr>
+        <tr>
+          <td class="priority-p1">P1</td>
+          <td>高温热区管理速干T</td>
+          <td>太乐星</td>
+          <td>爆款/引流款</td>
+          <td>冰白、黑、浅银灰；测试透气区耐洗和白色透肤</td>
+          <td>能否把普通速干T升级成高毛利功能话术</td>
+        </tr>
+        <tr>
+          <td class="priority-p1">P1.5</td>
+          <td>城市山系轻机能短裤</td>
+          <td>INF + 太乐星</td>
+          <td>形象款/利润款</td>
+          <td>石灰/黑两色；隐藏拉链袋、防泼水、弹力腰</td>
+          <td>能否成为两条品牌线共用底版</td>
+        </tr>
+        <tr>
+          <td class="priority-p2">P2</td>
+          <td>运动老钱Polo</td>
+          <td>INF</td>
+          <td>形象款</td>
+          <td>COOLMAX珠地 + Sorona混纺两块面料小样</td>
+          <td>补足同类强证据后再决定是否投入</td>
+        </tr>
+        <tr>
+          <td class="priority-p2">P2</td>
+          <td>街头夏季轻机能短裤</td>
+          <td>INF</td>
+          <td>引流款/爆款候选</td>
+          <td>黑色快干尼龙、复古绿快干短裤各一版</td>
+          <td>国内平台商品级证据不足，先低成本验证</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bottom">
+    <div class="panel list">
+      <h2 class="section-title">为什么现在做</h2>
+      <ul>
+        <li>专业跑步品牌和大众运动品牌同时押注 5寸、2合1、轻量快干、储物系统，说明不是小众审美。</li>
+        <li>高温速干T能把捷展已有 COOLMAX、速干、网眼拼接能力直接转化成销售卖点。</li>
+        <li>城市山系轻机能短裤能同时服务 INF 的街头户外表达和太乐星的运动功能表达。</li>
+      </ul>
+    </div>
+    <div class="panel list">
+      <h2 class="section-title">下周必须补的证据</h2>
+      <ul>
+        <li>NEWS RESEARCH：COOLMAX T、羊毛T、防晒衣、华夫格T 商品页和商品图。</li>
+        <li>NBCT：速干T、防晒短裤、户外工装短裤的销量、价格、面料字段。</li>
+        <li>RELO 和 LAMFO：跑步罩衫、美利奴运动T、跑步短裤。</li>
+        <li>Wilson/Tracksmith/Kith/ALD：补足运动老钱Polo第三条 A/B 级证据。</li>
+      </ul>
+      <p class="source-note">证据来源：官方品牌页、买手/零售页、天猫店铺附件、已有真实抓取CSV；C级线索只进入观察，不进入核心开发结论。</p>
+    </div>
+  </section>
+</div>
